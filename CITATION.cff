@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: 'Please cite as below if using x402-XRP Extension.'
+title: 'x402-XRP: HTTP 402 Payment-Gated Routing on XRP Ledger'
+version: 1.0.0
+date-released: '2026-07-09'
+type: software
+authors:
+  - family-names: Patterson
+    given-names: Richard
+    alias: De-ASI-INTERFACE
+    country: US
+repository-code: 'https://github.com/De-ASI-INTERFACE/x402-xrp-extension'
+license: MIT
+abstract: >-
+  x402 HTTP 402 payment-gated routing for XRP Ledger. Native XRP and IOU
+  token payment gates, XRPL DEX and AMM (XLS-30d) routing, Payment Channel
+  claim verification, LastLedgerSequence expiry, Lean 4 formal verification.
+keywords: [xrp, xrpl, ripple, x402, http-402, payment-channel, xls30d, lean4, richard-patterson]

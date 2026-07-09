@@ -1,15 +1,13 @@
 -- x402-XRP Payment Verification | Author: Richard Patterson
-import Mathlib.Data.Finset.Basic
-namespace X402XRP
-structure XRPLPayment where
-  account_seq : Nat; last_ledger : Nat; amount_drops : Nat
-  deriving Repr
-structure LedgerState where
-  current_ledger : Nat; used_sequences : Finset Nat
-  deriving Repr
-def not_expired (p : XRPLPayment) (s : LedgerState) : Prop := s.current_ledger ≤ p.last_ledger
-def seq_unused (p : XRPLPayment) (s : LedgerState) : Prop := p.account_seq ∉ s.used_sequences
-def verify (p : XRPLPayment) (s : LedgerState) : Prop := not_expired p s ∧ seq_unused p s
-theorem xrpl_replay_prevented (p : XRPLPayment) (s : LedgerState)
-    (h : verify p s) : p.account_seq ∉ s.used_sequences := h.2
-end X402XRP
+import X402XRP.Basic
+
+namespace X402XRP.Verification
+
+def settle (p : XRPLPayment) (s : LedgerState) (h : verify p s) : LedgerState :=
+  { s with used_sequences := s.used_sequences ∪ {p.account_seq} }
+
+theorem settled_seq_recorded (p : XRPLPayment) (s : LedgerState) (h : verify p s)
+    : p.account_seq ∈ (settle p s h).used_sequences := by
+  simp [settle, Finset.mem_union, Finset.mem_singleton]
+
+end X402XRP.Verification
